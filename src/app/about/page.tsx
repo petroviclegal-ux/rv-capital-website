@@ -97,6 +97,12 @@ const foundersSchema = [
     worksFor: { '@type': 'Organization', name: site.legalName, url: site.url },
     image: absoluteUrl('/images/team/stefan-petrovic.jpg'),
     url: absoluteUrl('/insights/interview-stefan-petrovic-lawyer/'),
+    // Same-person links: his LinkedIn (as listed on his own Hefestos profile)
+    // and his Hefestos Capital profile page.
+    sameAs: [
+      'https://www.linkedin.com/in/stefan-petrovi%C4%87-19b670178/',
+      'https://hefcap.com/en/management/stefan-petrovic/',
+    ],
   },
 ];
 
