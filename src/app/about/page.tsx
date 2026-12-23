@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { buildMetadata } from '@/lib/seo';
+import Link from 'next/link';
+import { buildMetadata, absoluteUrl } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
 import { Container, Section, Eyebrow, CTALink, Divider } from '@/components/ui';
 import { Reveal } from '@/components/Reveal';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -39,7 +41,7 @@ const founders = [
     name: 'Stefan Petrović',
     role: 'Founder',
     photo: '/images/team/stefan-petrovic.jpg',
-    bio: 'Stefan focuses on mergers and acquisitions and special situations, advising clients across the full transaction lifecycle — from origination and structuring through negotiation and closing — with particular experience in complex, time-sensitive mandates. He is also a Partner at Hefestos Capital.',
+    bio: 'A lawyer by training, Stefan focuses on mergers and acquisitions and special situations, advising clients across the full transaction lifecycle — from origination and structuring through negotiation and closing — with particular experience in complex, time-sensitive mandates. He is also a Partner at Hefestos Capital.',
   },
 ];
 
@@ -62,9 +64,46 @@ const approach = [
   ],
 ];
 
+/**
+ * Person structured data for the founders, so search engines can associate each
+ * name with a photo, role and employer (e.g. queries like "lawyer Stefan Petrović").
+ */
+const foundersSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Milutin Nikolić',
+    jobTitle: 'Founder',
+    worksFor: { '@type': 'Organization', name: site.legalName, url: site.url },
+    image: absoluteUrl('/images/team/milutin-nikolic.jpg'),
+    url: absoluteUrl('/about/'),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Pavle Kavran',
+    jobTitle: 'Founder',
+    worksFor: { '@type': 'Organization', name: site.legalName, url: site.url },
+    image: absoluteUrl('/images/team/pavle-kavran.jpg'),
+    url: absoluteUrl('/about/'),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Stefan Petrović',
+    jobTitle: 'Lawyer and Founder',
+    description:
+      'Lawyer and founder of RV Capital in Dubai; Partner at Hefestos Capital. Advises on M&A, stake transactions and special situations across the UAE, GCC and Southeast Europe.',
+    worksFor: { '@type': 'Organization', name: site.legalName, url: site.url },
+    image: absoluteUrl('/images/team/stefan-petrovic.jpg'),
+    url: absoluteUrl('/insights/interview-stefan-petrovic-lawyer/'),
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={foundersSchema} />
       <PageHero
         image="/images/about.jpg"
         alt="Modern glass office towers rising against the sky"
@@ -122,7 +161,14 @@ export default function AboutPage() {
               <p className="mt-6 leading-relaxed text-ink/70">
                 The firm is led by its founders, who have worked together on some of the
                 most demanding transactions in their markets — and who remain personally
-                involved in every mandate RV Capital takes on.
+                involved in every mandate RV Capital takes on. Read our{' '}
+                <Link
+                  href="/insights/interview-stefan-petrovic-lawyer/"
+                  className="text-brass-dark underline decoration-brass/40 hover:decoration-brass"
+                >
+                  interview with Stefan Petrović
+                </Link>
+                .
               </p>
             </Reveal>
 
