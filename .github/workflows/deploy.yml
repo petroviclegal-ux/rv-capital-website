@@ -21,39 +21,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # MAINTENANCE MODE (temporary): the site is frozen — every URL returns 404
-      # with a minimal holding page. To bring the site back, revert the commit
-      # that introduced this block (git revert) and push; the normal Next.js
-      # build below resumes automatically.
-      - name: Build holding page
-        run: |
-          mkdir -p out
-          cat > out/404.html <<'EOF'
-          <!DOCTYPE html>
-          <html lang="en"><head><meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta name="robots" content="noindex">
-          <title>RV Capital</title>
-          <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0B0F14;color:#ECE7D9;font-family:Georgia,serif;text-align:center}p{color:#B08D57;font-family:system-ui,sans-serif;font-size:14px;letter-spacing:.08em}</style>
-          </head><body><div><h1>RV Capital</h1>
-          <p>This site is temporarily unavailable.</p>
-          <p><a href="mailto:info@rvcap.ae" style="color:#B08D57">info@rvcap.ae</a></p>
-          </div></body></html>
-          EOF
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
-      # --- Normal build, disabled while maintenance mode is active ---
-      # - uses: actions/checkout@v4
-      # - uses: actions/setup-node@v4
-      #   with:
-      #     node-version: 20
-      #     cache: npm
-      # - run: npm ci
-      # - run: npm run build
-      # - uses: actions/upload-pages-artifact@v3
-      #   with:
-      #     path: out
 
   deploy:
     needs: build
